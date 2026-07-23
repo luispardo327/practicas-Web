@@ -16,11 +16,15 @@ let countUnCompleted = document.getElementById('countUncompleted');
 
 //funcion al hacer click en el boton add
 function addList() {
-    let textInput = document.getElementById('myText').value;
 
+    let textInput = document.getElementById('myText').value;
+    document.getElementById('myText').value = '';
+   
+   
     // aqui el js crea el nuevo elemento html li (lista)
     let newElement = document.createElement('li');
     newList.appendChild(newElement);
+    newElement.classList.add('newElement');
 
 
     //agrego un checkbox (la cajita para marcar y desmarcar)
@@ -29,10 +33,11 @@ function addList() {
     newElement.appendChild(checkbox);
 
     
-       // agregar un elemento p para que sean dos elementos 
+    // agregar un elemento p para que sean dos elementos 
     let newElementParagraph = document.createElement('p');
     newElementParagraph.textContent = textInput;
     newElement.appendChild(newElementParagraph);
+    newElementParagraph.classList.add('task-text');
 
 
     // agregar los dos botones para eleminar y editar aqui si es un reto editar no me se la logica 
@@ -41,26 +46,14 @@ function addList() {
     deleteButton.type = 'button';
     deleteButton.textContent = 'delete';
     newElement.appendChild(deleteButton);
+    deleteButton.classList.add('btn-delete');
 
 
     // boton de editar
     let editButton = document.createElement('button');
     editButton.type = 'button';
     editButton.textContent = 'edit';
-    newElement.appendChild(editButtonButton);
+    newElement.appendChild(editButton);
+    editButton.classList.add('btn-edit');
 
-
-
-    // estilos css para cuando se agregue un nuevo elemento li
-    newElement.style.backgroundColor = 'transparent';
-    newElement.style.borderRadius = '10px';
-    newElement.style.width = 'maxContent';
-    newElement.style.height = '50px';
-    newElement.style.padding = '10px';
-    newElement.style.listStyle = 'none';
-    newElement.style.border = '2px solid white';
-    newElement.style.alignItems = 'center';
-
-    // estilos para el p
-    newElementParagraph.style.color = 'white';
  }
